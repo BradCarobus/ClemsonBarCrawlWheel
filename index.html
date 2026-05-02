@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1a0a2e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Clemson Bar Crawl Wheel</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HOME -->
+  <div id="screen-home" class="screen active">
+    <div class="paw">🐾</div>
+    <h1>Bar Crawl<br><span class="orange">Wheel</span></h1>
+    <p class="subtitle">Clemson, SC</p>
+    <button id="btn-start-group" class="btn primary">Start a Group</button>
+    <button id="btn-join-group" class="btn secondary">Join a Group</button>
+  </div>
+
+  <!-- INVITE (host shares code before entering wheel) -->
+  <div id="screen-invite" class="screen">
+    <p class="label">Your group code</p>
+    <div id="code-display" class="big-code"></div>
+    <p class="muted">Share this with your crew,<br>then head to the wheel!</p>
+    <button id="btn-go-wheel" class="btn primary">Let's Go 🍺</button>
+    <button id="btn-invite-back" class="btn ghost">Back</button>
+  </div>
+
+  <!-- JOIN (guest enters code) -->
+  <div id="screen-join" class="screen">
+    <h2>Enter Code</h2>
+    <input
+      id="join-input"
+      type="text"
+      placeholder="ABC123"
+      maxlength="6"
+      autocapitalize="characters"
+      autocomplete="off"
+      spellcheck="false"
+    />
+    <p id="join-error" class="error hidden">Room not found — check the code.</p>
+    <button id="btn-join-submit" class="btn primary">Join</button>
+    <button id="btn-join-back" class="btn ghost">Back</button>
+  </div>
+
+  <!-- WHEEL -->
+  <div id="screen-wheel" class="screen">
+    <div class="topbar">
+      <button id="btn-leave" class="btn ghost small">&#8592; Leave</button>
+      <div id="room-pill"></div>
+    </div>
+
+    <div class="pointer-row">
+      <span class="pointer">&#9660;</span>
+    </div>
+
+    <canvas id="wheel-canvas"></canvas>
+
+    <div id="result-card" class="result-card hidden">
+      <p class="result-label">Head to&hellip;</p>
+      <p id="result-name" class="result-name"></p>
+      <p id="result-tip" class="result-tip hidden"></p>
+      <button id="btn-spin-again" class="btn ghost small hidden">Spin Again</button>
+    </div>
+
+    <button id="btn-spin" class="btn primary large hidden">🍺 Spin!</button>
+    <p id="guest-msg" class="muted hidden">Waiting for host to spin&hellip;</p>
+
+    <p id="all-visited-msg" class="muted hidden">🎉 All bars visited! Reset to play again.</p>
+    <button id="btn-reset" class="btn ghost small">Reset Bars</button>
+  </div>
+
+</body>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+<script src="script.js"></script>
+</html>
